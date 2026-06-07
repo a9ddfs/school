@@ -1,0 +1,45 @@
+{
+  "name": "@question-bank/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prisma:generate": "prisma generate",
+    "prisma:introspect": "prisma db pull",
+    "prisma:format": "prisma format",
+    "prisma:validate": "prisma validate",
+    "prisma:studio": "prisma studio",
+    "prisma:baseline:create": "powershell -ExecutionPolicy Bypass -File ../../infrastructure/scripts/create-prisma-baseline.ps1",
+    "prisma:baseline:resolve": "prisma migrate resolve --applied 0_init",
+    "prisma:migrate:status": "prisma migrate status",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx src/verify-prisma.ts",
+    "seed:auth": "tsx src/seed-auth.ts",
+    "seed:catalog": "tsx src/seed-educational-catalog.ts",
+    "map:legacy-subjects": "tsx src/map-legacy-subjects.ts",
+    "classify:legacy-questions": "tsx src/classify-legacy-questions-by-subject.ts",
+    "catalog:verify": "tsx src/verify-educational-catalog.ts",
+    "exams:verify": "tsx src/verify-exam-training-engine.ts",
+    "ministerial:verify": "tsx src/verify-ministerial-models.ts",
+    "challenges:verify": "tsx src/verify-challenge-rooms.ts",
+    "matchmaking:verify": "tsx src/verify-matchmaking-async-daily.ts",
+    "gamification:verify": "tsx src/verify-gamification.ts",
+    "admin-content:verify": "tsx src/verify-admin-content.ts",
+    "notifications:verify": "tsx src/verify-notifications.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "dotenv": "^17.4.2",
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "prisma": "^7.8.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

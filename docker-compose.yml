@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: question-bank-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-question_bank}
+      POSTGRES_USER: ${POSTGRES_USER:-question_bank_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-question_bank_dev_password}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER:-question_bank_user} -d $${POSTGRES_DB:-question_bank}"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - question_bank_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: question-bank-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - question_bank_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  question_bank_network:
+    driver: bridge
